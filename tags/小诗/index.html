@@ -4,7 +4,7 @@
 	描述：There may be a bug, but don't worry, QiLing(器灵) says that it can work normally!
 -->
 <!DOCTYPE html>
-<html class="html-loading">
+<html>
 		
 
 <head><meta name="generator" content="Hexo 3.8.0">
@@ -23,29 +23,19 @@
   <link rel="shortcut icon" href="/img/favicon.ico">
 
   <!-- css -->
-  <link rel="stylesheet" href="https://cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/plugin/font-awesome/font-awesome.min.css">
 <link rel="stylesheet" href="/css/Annie.css">
   
   <!-- jquery -->
 	<script src="/js/jquery.min.js"></script>
 
-  <!-- leancloud -->
-  <script src="https://cdn1.lncld.net/static/js/av-core-mini-0.6.4.js"></script>
-<script src="/js/leancloud.js"></script>
+
+
 </head>
 	<body>
 		<!-- Preloader -->
 
-	<div id="preloader">
-		<div class="pre-container">
-			
-				<div class="spinner">
-					<div class="double-bounce1"></div>
-					<div class="double-bounce2"></div>
-				</div>
-						
-		</div>
-	</div>
+
 
 
 <!-- header -->
@@ -130,15 +120,13 @@
 	<a href="https://time.is/Beijing" id="time_is_link" rel="nofollow"></a>
 	<span id="Beijing_z43d"></span>
 </div>
-<script src="//widget.time.is/zh.js"></script>
-<script>
-	time_is_widget.init({
+
+<script>window.initializeBlogDate = function () { time_is_widget.init({
 		Beijing_z43d:{
 			template:"DATE", 
 			date_format:"year年 monthname dnum日"
 		}
-	});
-</script>
+	});; };</script>
 			
 		</div>
 	</div>
@@ -781,29 +769,7 @@
 		<div class="local-search-body">
 			<div id="local-search-output"></div>
 		</div>
-		<div class="local-search-footer">
-			<div class="topN-post">				
-				
-
-   
-	<div id="topN">
-		<div class="topN-title" data-title="热门文章"></div> 
-	</div>
-	
-    <script>
-        var appid = 'ddsi9zOkhs117w2Dn3SomxrW-gzGzoHsz',
-            appkey = '2mPROrXbrfWxdkygWA1Dbvmy',
-            limitCount = 10;
-        if( $('#topN').length ){
-            AV.initialize(appid, appkey);
-            var Counter = AV.Object.extend("Counter");  
-            topNPost(Counter, limitCount);
-        }
-    </script>
-   
-								
-			</div>
-		</div>
+		<div class="local-search-footer"></div>
 	</div>
 </div>
 
@@ -857,6 +823,6 @@
 <script src="/plugin/imgResize/jquery.resizeimagetoparent.min.js"></script>
 <script src="/plugin/nicescroll/jquery.nicescroll.js"></script>
 <script src="/js/resizediv.js"></script>
-<script src="/js/main.js?v=2"></script>
-	</body>	
+<script src="/js/main.js?v=3"></script>
+	<script defer src="/js/blog-services.js"></script></body>
 </html>
