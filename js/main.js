@@ -33,6 +33,7 @@ jQuery(document).ready(function(c){"use strict";var t,e,o,a,n,i,r,s,l,d,h,u,g,f,
 function preventLinkClicksAfterTouchDrag() {
     var dragThreshold = 8;
     var clickTimeout = 500;
+    var protectedLinks = "main a[href], #navigation-show a[href], .nav-container a[href], .nav-trigger";
     var touchStart = null;
     var dragged = false;
     var suppressClickUntil = 0;
@@ -73,7 +74,7 @@ function preventLinkClicksAfterTouchDrag() {
     document.addEventListener("click", function (event) {
         if (Date.now() >= suppressClickUntil || event.detail === 0) return;
         if (event.sourceCapabilities && !event.sourceCapabilities.firesTouchEvents) return;
-        if (!(event.target instanceof Element) || !event.target.closest("main a[href]")) return;
+        if (!(event.target instanceof Element) || !event.target.closest(protectedLinks)) return;
 
         event.preventDefault();
         event.stopImmediatePropagation();
