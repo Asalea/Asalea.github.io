@@ -31,3 +31,197 @@ a,abbr,acronym,address,applet,article,aside,audio,b,big,blockquote,body,canvas,c
         overflow-y: auto;
     }
 }
+
+/* Article directory and small-screen drawer */
+#readtoc,#tocopen,#toc-shade {
+    box-sizing: border-box;
+}
+#readtoc {
+    position: fixed;
+    z-index: 190;
+    top: 87px;
+    left: clamp(24px,4.2vw,84px);
+    width: min(13vw,210px);
+    background: white;
+    color: #343434;
+    max-height: calc(100vh - 102px);
+    max-height: calc(100dvh - 102px);
+    display: flex;
+    flex-direction: column;
+}
+#readtoc[hidden],#tocopen[hidden],#toc-shade:not([open]) {
+    display: none;
+}
+#tocopen,#readtoc button {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    color: #696969;
+    gap: 7px;
+}
+#tocopen {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 80px;
+    font-size: 15px;
+    height: 50px;
+}
+#readtoc button {
+    width: 35px;
+    margin-right: -5px;
+    color: #868686;
+}
+#readtoc button:hover,#tocopen:hover {
+    color: #996721;
+}
+#readtoc .toc-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    margin-bottom: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+#readtoc .toc-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#readtoc svg,#tocopen svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+#readtoc .entries {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ddd transparent;
+    margin-left: 8px;
+    overscroll-behavior: contain;
+    padding-bottom: 2px;
+}
+#readtoc .entries a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    position: relative;
+    min-height: clamp(33px,4.65vh,45px);
+    line-height: 1.4;
+    border-left: 1px solid #e6e4e0;
+    padding: 6px 10px 6px 20px;
+    border-radius: 0 5px 5px 0;
+    font-size: 15px;
+    color: #737373;
+    letter-spacing: .05em;
+    overflow-wrap: anywhere;
+    transition: none;
+    touch-action: manipulation;
+}
+#readtoc .entries a:hover {
+    background: #f7f6f3;
+    color: #433d31;
+}
+#readtoc .entries a[aria-current] {
+    font-weight: 600;
+    color: #926020;
+    background: #faf5e9;
+    border-left-color: #b4863d;
+}
+#readtoc .entries a[aria-current]:before {
+    content: '';
+    width: 3px;
+    position: absolute;
+    background: #b4863d;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    border-radius: 1px;
+}
+#readtoc .closeX {
+    display: none;
+}
+@media(max-width:1024px){
+    #readtoc {
+        left: 0;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        width: min(270px,76vw);
+        padding: env(safe-area-inset-top) 22px max(12px,env(safe-area-inset-bottom));
+        box-shadow: 4px 0 32px #0001;
+    }
+    #readtoc .toc-heading {
+        min-height: 60px;
+        margin-bottom: 6px;
+    }
+    #readtoc button {
+        min-width: 44px;
+        min-height: 44px;
+        margin-right: -11px;
+    }
+    #readtoc .entries a {
+        min-height: 46px;
+        font-size: 16px;
+    }
+    #readtoc .closeX {
+        display: block;
+    }
+    #readtoc .collapse {
+        display: none;
+    }
+    #tocopen {
+        left: 8px;
+        font-size: 15px;
+        width: 69px;
+    }
+    #navigation-hide.has-toc #progress-percentage {
+        display: none;
+    }
+    #navigation-hide.has-toc p {
+        display: block!important;
+        font-size: 15px;
+        width: auto!important;
+        margin: 0 52px 0 80px!important;
+        text-align: center!important;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+#article-content .toc-target {
+    scroll-margin-top: 76px;
+}
+html.toc-modal,html.toc-modal body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+#toc-shade {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+}
+#toc-shade::backdrop {
+    background: rgba(18,17,15,.25);
+}
